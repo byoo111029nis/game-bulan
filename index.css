@@ -1,0 +1,39 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #050914;
+  --bg2: #0a1128;
+  --surface: #101a36;
+  --surface2: #16224a;
+  --line: #26356b;
+  --ink: #eef2ff;
+  --muted: #a5b4e0;
+  --accent: #ffb340;
+  --accent2: #38d6f5;
+  --good: #3fe0a0;
+  --bad: #ff6b7a;
+  --warn: #ffd166;
+}
+html, body { background: #000; }
+body { font-family: 'Space Grotesk', system-ui, sans-serif; color: var(--ink); }
+.mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+input[type='range'] { -webkit-appearance: none; appearance: none; height: 14px; border-radius: 999px; background: linear-gradient(90deg, var(--accent2), var(--accent)); outline: none; }
+input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 34px; height: 34px; border-radius: 50%; background: #fff; border: 4px solid var(--accent); box-shadow: 0 2px 14px rgba(0,0,0,.55); cursor: pointer; }
+input[type='range']::-moz-range-thumb { width: 28px; height: 28px; border-radius: 50%; background: #fff; border: 4px solid var(--accent); cursor: pointer; }
+@keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.floaty { animation: floaty 3.2s ease-in-out infinite; }
+@keyframes popin { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+.popin { animation: popin .35s ease both; }
+@keyframes phaseIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.phase-enter { animation: phaseIn .45s ease both; }
+
+/* ===== Website pribadi ANIS (gaya file aslinya) ===== */
+@keyframes anisMasuk { from { opacity: 0; transform: translateY(60px); letter-spacing: 20px; } to { opacity: 1; transform: none; } }
+.anis-masuk { animation: anisMasuk 1.2s cubic-bezier(.2,.8,.2,1) both; }
+.anis-masuk-lambat { animation: anisMasuk 1s .6s both; }
+@keyframes anisBulanMasuk { from { opacity: 0; transform: translateX(120px) scale(.8); } to { opacity: 1; transform: none; } }
+@keyframes anisBulanFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+.anis-bulan { animation: anisBulanMasuk 2s .3s both, anisBulanFloat 6s 2.3s ease-in-out infinite; }

@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANIS</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000;color:#fff;font-family:monospace;overflow-x:hidden}
+#stars{position:fixed;inset:0;z-index:0}
+section{min-height:100vh;padding:24px;position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center}
+.top{position:absolute;top:24px;left:24px;right:24px;display:flex;justify-content:space-between;font-size:11px;letter-spacing:3px;opacity:.8}
+h1{font-size:28vw;line-height:.85;animation:masuk 1.2s cubic-bezier(.2,.8,.2,1) both}
+.welcome{letter-spacing:4px;font-size:11px;margin-top:20px;animation:masuk 1s .6s both}
+.moon{position:absolute;right:-70px;bottom:50px;width:300px;height:300px;border-radius:50%;object-fit:cover;filter:grayscale(1);box-shadow:0 0 80px #ffffff44;animation:bulan 2s .3s both,float 6s 2.3s ease-in-out infinite}
+@keyframes masuk{from{opacity:0;transform:translateY(60px);letter-spacing:20px}to{opacity:1;transform:none}}
+@keyframes bulan{from{opacity:0;transform:translateX(120px) scale(.8)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+h2{font-size:34px;line-height:1.1;margin-bottom:20px}
+.item{border-top:1px solid #ffffff33;padding:16px 0}
+.item p{opacity:.65;line-height:1.7;font-size:13px;margin-top:6px}
+.reveal{opacity:0;transform:translateY(50px);transition:all .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.aktif{opacity:1;transform:none}
+.foto{width:100%;margin:20px 0;filter:grayscale(1) contrast(1.1);transform:scale(1.08);transition:all 1.3s cubic-bezier(.2,.8,.2,1)}
+.foto.aktif{transform:scale(1)}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+
+<section>
+<div class="top"><span>MY IS</span><span>[ @AN15_0XA ]</span></div>
+<h1>ANIS</h1>
+<p class="welcome">WELCOME TO MY WEBSITE</p>
+<img class="moon" src="moon.jpg">
+</section>
+
+<section style="display:block;padding-top:90px">
+<div class="top"><span>BIODATA</span><span>[ @AN15_0XA ]</span></div>
+<img class="foto" src="foto.jpg" style="float:right;width:42%;margin:6px 0 14px 16px;filter:grayscale(1)">
+<h2 class="reveal" style="font-size:28px">MY NAME IS<br>MUHAMMAD ANIS</h2>
+<div class="item reveal"><b>BORN</b><p>NOVEMBER 10, 2009 - BALIKPAPAN, EAST KALIMANTAN</p></div>
+<div class="item reveal"><b>AGE: 17 YEARS OLD</b><p>Born on Heroes Day, while everyone was in a ceremony honoring heroes, I was born to become one.</p></div>
+<div class="item reveal"><b>SCHOOL</b><p>PONDOK PESANTREN BOARDING SCHOOL AL - ARSYADI</p></div>
+<div class="item reveal"><b>DREAM</b><p>TO BECOME A SOLDIER (TNI)</p></div>
+<div class="item reveal"><b>MY HOBBIES</b><p>• Ngerakit PC & Elektronik<br>• Coding & Building Programs<br>• Workout & Training</p></div>
+</section>
+
+
+<section style="display:block;padding-top:90px">
+<div class="top"><span>BIODATA</span><span>[ @AN15_0XA ]</span></div>
+<h2 class="reveal" style="font-size:28px">SKILLS &<br>DAILY LIFE</h2>
+<img class="foto" src="skills.jpg" style="float:left;width:46%;margin:6px 16px 14px 0;filter:none">
+<div class="item reveal"><b>SKILLS</b><p>CODING PAKE HP & AI.<br>NGERAKIT PC & BARANG ELEKTRONIK, DIBONGKAR TERUS DIBANGUN LAGI.</p></div>
+<div class="item reveal"><b>DAILY IN PONDOK</b><p>MOMEN YANG DAK AKAN AKU LUPAKAN: DAPAT TUMBUH BESAR DI DALAM PONDOK.</p></div>
+<div class="item reveal"><b>CRATERS</b><p>PENDIAM KALO BELUM KENAL. TAPI KALO SUDAH KENAL, SAYA ORANGNYA NGASIKIN JUGA LO.</p></div>
+<div class="item reveal"><b>DREAM</b><p>DOAKAN SAYA YA, SUPAYA BISA MENGGAPAI CITA-CITA MENJADI TNI.</p></div>
+</section>
+
+
+
+
+<section style="display:block;padding-top:70px;overflow:hidden">
+<img class="foto" src="akhir.jpg" style="float:right;width:46%;margin:8px 0 16px 16px;filter:none;border:1px solid #ffffff66;box-shadow:0 0 35px #ffffff33,0 18px 40px #000;transform:rotate(2deg)">
+<h2 class="reveal" style="font-size:30px">TERIMA KASIH SUDAH MEMBUKA WEBSITE SAYA</h2>
+<p class="reveal" style="opacity:.65;line-height:1.8">PADAHAL SAYA BARU BELAJAR MEMBUAT INI DAN JANGAN LUPA JUGA UNTUK MEMAINKAN GAMENYA YA!</p>
+</section>
+<section style="min-height:auto;padding:40px 24px 70px;clear:both">
+<div class="top"><span>GAME</span><span>[ @AN15_0XA ]</span></div>
+<h2 class="reveal">MOON<br>DEFENDER</h2>
+<p class="reveal" style="opacity:.65;line-height:1.7;margin-bottom:16px">GESER JARIMU BUAT GERAKIN PESAWAT.<br>HANCURKAN METEORNYA, JANGAN SAMPE NABRAK!</p>
+<div style="display:flex;justify-content:space-between;margin-bottom:10px"><span>SKOR: <b id="skor">0</b></span><span>TERBAIK: <b id="best">0</b></span></div>
+<canvas id="game" width="640" height="360" style="width:100%;max-width:720px;aspect-ratio:16/9;display:block;margin:0 auto;background:radial-gradient(circle at 80% 20%,#1a1a2e,#050505 65%);border:1px solid #ffffff55;box-shadow:0 0 40px #ffffff22;touch-action:none"></canvas>
+<button id="mulai" style="margin-top:16px;padding:16px;background:#fff;color:#000;border:0;font-family:monospace;font-weight:bold;letter-spacing:2px">▶ MULAI MAIN</button>
+</section>
+
+
+
+
+<section>
+<div class="top"><span>PESAN</span><span>[ @AN15_0XA ]</span></div>
+<h2 class="reveal">KIRIM<br>PESAN BUAT SAYA</h2>
+<p class="reveal" style="opacity:.65;line-height:1.7;margin-bottom:20px">TULIS PESANMU DI SINI, NANTI LANGSUNG MASUK KE GMAIL SAYA</p>
+
+<form id="formPesan" class="reveal">
+  <input id="namaPengirim" type="text" placeholder="Nama kamu" required style="width:100%;padding:16px;margin-bottom:12px;background:#111;border:1px solid #ffffff55;color:#fff;font-family:monospace">
+  <textarea id="isiPesan" placeholder="Tulis pesanmu..." required rows="5" style="width:100%;padding:16px;margin-bottom:12px;background:#111;border:1px solid #ffffff55;color:#fff;font-family:monospace"></textarea>
+  <button type="submit" style="width:100%;padding:16px;background:#fff;color:#000;border:0;font-family:monospace;font-weight:bold;letter-spacing:2px">✉ KIRIM PESAN</button>
+  <p id="statusPesan" style="margin-top:14px;font-size:12px;letter-spacing:2px;opacity:.8"></p>
+</form>
+</section>
+
+<script>
+document.getElementById('formPesan').addEventListener('submit', async function(e){
+  e.preventDefault();
+  let status=document.getElementById('statusPesan');
+  status.textContent='LAGI NGIRIM...';
+  try{
+    let res=await fetch("actions",{
+      method:'POST',
+      headers:{'content-type':'application/json'},
+      body:JSON.stringify({action:"records.create",args:{collection:"pesan_website",value:{
+        name:document.getElementById('namaPengirim').value,
+        message:document.getElementById('isiPesan').value
+      }}})
+    });
+    let json=await res.json();
+    if(res.ok && !json.error){
+      status.textContent='✅ PESAN TERKIRIM, MAKASIH YA!';
+      this.reset();
+    }else{
+      status.textContent='❌ GAGAL, COBA LAGI YA';
+    }
+  }catch(err){
+    status.textContent='❌ GAGAL, CEK INTERNETMU';
+  }
+});
+</script>
+
+<section>
+<div class="top"><span>CONNECT</span><span>[ @AN15_0XA ]</span></div>
+<h2 class="reveal">MEDIA<br>SOSIAL SAYA</h2>
+<p class="reveal" style="opacity:.65;line-height:1.7;margin-bottom:24px">FOLLOW YA, JANGAN CUMA DILIHAT DOANG 😭</p>
+
+<a class="reveal" href="https://instagram.com/an15_0xa" target="_blank" style="display:block;color:#fff;text-decoration:none;border:1px solid #ffffff55;padding:20px;margin-bottom:14px">
+  <b style="letter-spacing:2px">📸 INSTAGRAM</b>
+  <p style="opacity:.65;margin-top:6px">@an15_0xa ↗</p>
+</a>
+
+<a class="reveal" href="https://www.tiktok.com/@4nxiys_0x" target="_blank" style="display:block;color:#fff;text-decoration:none;border:1px solid #ffffff55;padding:20px;margin-bottom:14px">
+  <b style="letter-spacing:2px">🎵 TIKTOK</b>
+  <p style="opacity:.65;margin-top:6px">@4nxiys_0x ↗</p>
+</a>
+
+<a class="reveal" href="https://www.youtube.com/@m.anismcpe114" target="_blank" style="display:block;color:#fff;text-decoration:none;border:1px solid #ffffff55;padding:20px;margin-bottom:14px">
+  <b style="letter-spacing:2px">▶️ YOUTUBE</b>
+  <p style="opacity:.65;margin-top:6px">M. ANIS MCPE 11 ↗</p>
+</a>
+</section>
+
+<script>
+// bintang luar angkasa
+let c=document.getElementById('stars'),x=c.getContext('2d'),b=[];
+function resize(){c.width=innerWidth;c.height=innerHeight}
+resize();addEventListener('resize',resize);
+for(let i=0;i<180;i++)b.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.6+.3,s:Math.random()*.35+.05,o:Math.random()});
+function gambar(){x.clearRect(0,0,c.width,c.height);b.forEach(s=>{s.y+=s.s;if(s.y>c.height)s.y=0;s.o+=.01;x.globalAlpha=.4+Math.abs(Math.sin(s.o))*.6;x.fillStyle='#fff';x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill()});requestAnimationFrame(gambar)}
+gambar();
+
+// animasi muncul pas di-scroll
+let obs=new IntersectionObserver(e=>e.forEach(v=>{if(v.isIntersecting)v.target.classList.add('aktif')}),{threshold:.2});
+document.querySelectorAll('.reveal,.foto').forEach(el=>obs.observe(el));
+</script>
+
+<script>
+let cv=document.getElementById('game'),g=cv.getContext('2d');
+let main=false,skor=0,best=localStorage.best||0,kapal={x:320},peluru=[],meteor=[],frame=0;
+document.getElementById('best').textContent=best;
+function gerak(e){let r=cv.getBoundingClientRect();let x=(e.touches?e.touches[0].clientX:e.clientX)-r.left;kapal.x=x/r.width*640}
+cv.addEventListener('touchmove',e=>{e.preventDefault();gerak(e)},{passive:false});
+cv.addEventListener('mousemove',gerak);
+document.getElementById('mulai').onclick=()=>{main=true;skor=0;peluru=[];meteor=[];frame=0;document.getElementById('mulai').textContent='MAIN LAGI'};
+function loop(){
+ g.clearRect(0,0,640,360);
+ g.fillStyle='#fff';for(let i=0;i<70;i++)g.fillRect((i*97)%640,(i*57+frame)%360,2,2);
+ // pesawat
+ g.font='34px serif';g.fillText('🚀',kapal.x-17,345);
+ if(main){
+  frame++;
+  if(frame%12==0)peluru.push({x:kapal.x,y:312});
+  if(frame%Math.max(18,55-frame/60|0)==0)meteor.push({x:20+Math.random()*600,y:-20,s:2+Math.random()*2+frame/900});
+  peluru.forEach(p=>{p.y-=7;g.fillStyle='#fff';g.fillRect(p.x-2,p.y,4,12)});
+  meteor.forEach(m=>{m.y+=m.s;g.font='30px serif';g.fillText('☄️',m.x-15,m.y)});
+  peluru=peluru.filter(p=>p.y>0);
+  meteor=meteor.filter(m=>{
+   let kena=peluru.find(p=>Math.abs(p.x-m.x)<22&&Math.abs(p.y-m.y)<22);
+   if(kena){peluru.splice(peluru.indexOf(kena),1);skor+=10;document.getElementById('skor').textContent=skor;return false}
+   if(m.y>322&&Math.abs(m.x-kapal.x)<30){main=false;if(skor>best){best=skor;localStorage.best=best;document.getElementById('best').textContent=best}alert('GAME OVER! Skor kamu '+skor)}
+   return m.y<380;
+  });
+ }else{
+  g.fillStyle='#fff';g.font='16px monospace';g.textAlign='center';g.fillText('PENCET MULAI MAIN',320,180);g.textAlign='left';
+ }
+ requestAnimationFrame(loop);
+}
+loop();
+</script>
+
+<div style="position:fixed;right:16px;bottom:16px;z-index:99;background:#111;border:1px solid #ffffff55;padding:14px;font-family:monospace;max-width:290px">
+  <button id="btnMusik" style="background:#fff;color:#000;border:0;padding:10px 14px;font-family:monospace;font-weight:bold;width:100%">♫ MUSIK</button>
+  <div id="daftarLagu" style="display:none;margin-top:12px">
+    <p style="font-size:12px;opacity:.8;margin-bottom:8px;line-height:1.6">CLARX & HARDDOPE<br>- CASTLE [【entity-NCS¦canonical_name=NCS】]</p>
+    <div id="tempatVideo"></div>
+    <button id="playBtn" style="background:none;color:#fff;border:1px solid #fff;padding:8px 12px;font-family:monospace;width:100%;margin-top:8px">▶ PLAY</button>
+  </div>
+</div>
+<script>
+let nyala=false;
+document.getElementById('btnMusik').onclick=()=>{
+  let d=document.getElementById('daftarLagu');
+  d.style.display=d.style.display=='none'?'block':'none';
+};
+document.getElementById('playBtn').onclick=function(){
+  let t=document.getElementById('tempatVideo');
+  if(!nyala){
+    t.innerHTML='<iframe width="260" height="146" src="https://www.youtube.com/embed/ANygbRCuwZo?autoplay=1&loop=1&playlist=ANygbRCuwZo" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
+    this.textContent='⏸ STOP';
+    nyala=true;
+  }else{
+    t.innerHTML='';
+    this.textContent='▶ PLAY';
+    nyala=false;
+  }
+};
+</script>
+
+<div style="position:fixed;left:16px;bottom:16px;z-index:99;font-family:monospace">
+  <button id="btnAlbum" style="background:#fff;color:#000;border:0;padding:10px 14px;font-family:monospace;font-weight:bold">📸 ALBUM</button>
+</div>
+
+<div id="panelAlbum" style="display:none;position:fixed;inset:0;background:#000000f2;z-index:150;padding:24px;overflow-y:auto;font-family:monospace;color:#fff">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+    <h2 style="font-size:28px">ALBUM FOTO</h2>
+    <button id="tutupAlbum" style="background:none;color:#fff;border:1px solid #fff;padding:8px 14px;font-family:monospace">✕ TUTUP</button>
+  </div>
+  <p style="opacity:.65;font-size:12px;letter-spacing:2px;margin-bottom:16px">PENCET FOTO BUAT LIHAT GEDE</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+    <div><img class="albumFoto" src="foto.jpg" style="width:100%;height:200px;object-fit:cover;filter:grayscale(1)"><p style="font-size:11px;opacity:.65;margin-top:8px">01 / BIODATA</p></div>
+    <div><img class="albumFoto" src="moon.jpg" style="width:100%;height:200px;object-fit:cover;filter:grayscale(1)"><p style="font-size:11px;opacity:.65;margin-top:8px">02 / BULAN</p></div>
+  </div>
+</div>
+
+<div id="lightbox" style="display:none;position:fixed;inset:0;background:#000;z-index:200;align-items:center;justify-content:center;padding:20px">
+  <img id="fotoGede" style="max-width:100%;max-height:90vh">
+</div>
+
+<script>
+document.getElementById('btnAlbum').onclick=()=>{
+  document.getElementById('panelAlbum').style.display='block';
+};
+document.getElementById('tutupAlbum').onclick=()=>{
+  document.getElementById('panelAlbum').style.display='none';
+};
+document.querySelectorAll('.albumFoto').forEach(f=>{
+  f.onclick=()=>{
+    document.getElementById('fotoGede').src=f.src;
+    document.getElementById('lightbox').style.display='flex';
+  }
+});
+document.getElementById('lightbox').onclick=function(){this.style.display='none'};
+</script>
+
+<script>
+// isi album 15 foto
+let grid=document.querySelector('#panelAlbum div[style*="grid"]');
+if(grid){
+  grid.innerHTML='';
+  for(let i=1;i<=15;i++){
+    grid.innerHTML += '<div><img class="albumFoto" src="album'+i+'.jpg" style="width:100%;height:200px;object-fit:cover"><p style="font-size:11px;opacity:.65;margin-top:8px">'+String(i).padStart(2,'0')+' / ALBUM</p></div>';
+  }
+  document.querySelectorAll('.albumFoto').forEach(f=>{
+    f.onclick=()=>{
+      document.getElementById('fotoGede').src=f.src;
+      document.getElementById('lightbox').style.display='flex';
+    }
+  });
+}
+</script>
+
+<script>
+// foto tersembunyi, disentuh baru muncul
+let petaFoto={
+  'SKILLS':'hidden1.jpg',
+  'DAILY IN PONDOK':'hidden2.jpg',
+  'CRATERS':'hidden3.jpg',
+  'DREAM':'hidden4.png'
+};
+document.querySelectorAll('.item').forEach((item,idx,arr)=>{
+  let judul=item.querySelector('b')?.textContent.trim();
+  if(!petaFoto[judul]) return;
+  // DREAM ada 2, ambil yang terakhir aja (yang di Skills)
+  if(judul=='DREAM' && idx!=arr.length-1 && [...arr].filter(x=>x.querySelector('b')?.textContent.trim()=='DREAM').length>1){
+    let semuaDream=[...arr].filter(x=>x.querySelector('b')?.textContent.trim()=='DREAM');
+    if(item!=semuaDream[semuaDream.length-1]) return;
+  }
+  let hint=document.createElement('p');
+  hint.textContent='👆 SENTUH BUAT LIHAT FOTO';
+  hint.style.cssText='font-size:11px;letter-spacing:2px;opacity:.45;margin-top:10px';
+  item.appendChild(hint);
+  let img=document.createElement('img');
+  img.src=petaFoto[judul];
+  img.style.cssText='width:100%;margin-top:14px;display:none;border:1px solid #ffffff33';
+  if(judul=='DREAM') img.style.background='#fff';
+  item.appendChild(img);
+  item.style.cursor='pointer';
+  item.onclick=()=>{
+    let buka=img.style.display=='none';
+    img.style.display=buka?'block':'none';
+    hint.textContent=buka?'👆 SENTUH BUAT SEMBUNYIKAN':'👆 SENTUH BUAT LIHAT FOTO';
+  };
+});
+</script>
+
+<script>
+// daftar lagu tambahan
+let lagu=[
+  ['▶ SAFE AND SOUND - DIFFERENT HEAVEN','13ARO0HDZsQ'],
+  ['▶ FEARLESS - LOST SKY','9rujCfYXhQc']
+];
+let daftar=document.getElementById('daftarLagu');
+lagu.forEach(([judul,id])=>{
+  let b=document.createElement('button');
+  b.textContent=judul;
+  b.style.cssText='background:none;color:#fff;border:1px solid #ffffff55;padding:8px 12px;font-family:monospace;width:100%;margin-top:8px;text-align:left;font-size:11px';
+  b.onclick=()=>{
+    document.getElementById('tempatVideo').innerHTML=
+    '<iframe width="260" height="146" src="https://www.youtube.com/embed/'+id+'?autoplay=1&loop=1&playlist='+id+'" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
+  };
+  daftar.appendChild(b);
+});
+</script>
+
+<script>
+// lagu 【entity-Alan Walker¦canonical_name=Alan Walker】
+let laguAW=[
+  ['▶ DARKSIDE - 【entity-ALAN WALKER¦canonical_name=Alan Walker】','M-P4QBt-FWw'],
+  ['▶ FADED - ALAN WALKER','60ItHLz5WEA'],
+  ['▶ ALONE - ALAN WALKER','1-xGerv5FOk']
+];
+let daftar2=document.getElementById('daftarLagu');
+laguAW.forEach(([judul,id])=>{
+  let b=document.createElement('button');
+  b.textContent=judul;
+  b.style.cssText='background:none;color:#fff;border:1px solid #ffffff55;padding:8px 12px;font-family:monospace;width:100%;margin-top:8px;text-align:left;font-size:11px';
+  b.onclick=()=>{
+    document.getElementById('tempatVideo').innerHTML=
+    '<iframe width="260" height="146" src="https://www.youtube.com/embed/'+id+'?autoplay=1&loop=1&playlist='+id+'" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
+  };
+  daftar2.appendChild(b);
+});
+</script>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+// playlist otomatis, urut
+let playlist=[
+  'ANygbRCuwZo',  // Castle
+  '13ARO0HDZsQ',  // Safe and Sound
+  '9rujCfYXhQc',  // Fearless
+  'M-P4QBt-FWw',  // Darkside
+  '60ItHLz5WEA',  // Faded
+  '1-xGerv5FOk'   // Alone
+];
+let urutan=0, player;
+
+// player dibuat otomatis pas web dibuka, mute dulu biar nggak diblokir Chrome
+function onYouTubeIframeAPIReady(){
+  document.getElementById('tempatVideo').innerHTML='<div id="ytPlayer"></div>';
+  player=new YT.Player('ytPlayer',{
+    width:'260',height:'146',videoId:playlist[0],
+    playerVars:{autoplay:1,mute:1,playsinline:1},
+    events:{
+      onReady:e=>{ e.target.playVideo(); },
+      onStateChange:e=>{
+        // 0 = lagu habis, langsung lanjut lagu berikutnya
+        if(e.data===0){
+          urutan=(urutan+1)%playlist.length;
+          player.loadVideoById(playlist[urutan]);
+        }
+      }
+    }
+  });
+}
+
+// sentuhan pertama di mana aja = suara nyala
+document.addEventListener('click',()=>{
+  if(player && player.unMute){ player.unMute(); player.setVolume(80); player.playVideo(); }
+},{once:true});
+
+// pencet judul lagu di menu = loncat ke lagu itu, habis itu tetap lanjut otomatis
+document.getElementById('daftarLagu').addEventListener('click',e=>{
+  let teks=e.target.textContent;
+  let peta={'CASTLE':0,'SAFE AND SOUND':1,'FEARLESS':2,'DARKSIDE':3,'FADED':4,'ALONE':5};
+  for(let k in peta){
+    if(teks.includes(k)){
+      e.stopPropagation();
+      urutan=peta[k];
+      if(player && player.loadVideoById){
+        player.loadVideoById(playlist[urutan]);
+        player.unMute(); player.setVolume(80);
+      }
+    }
+  }
+},true);
+</script>
+
+<style>
+@keyframes roketNaik{
+  0%{bottom:-320px;transform:translateX(-50%) rotate(-2deg)}
+  70%{transform:translateX(-50%) rotate(2deg)}
+  100%{bottom:62%;transform:translateX(-50%) scale(.6);opacity:0}
+}
+@keyframes jejakTurun{
+  0%{transform:translateY(0);opacity:1}
+  100%{transform:translateY(180px);opacity:0}
+}
+@keyframes senyumMuncul{
+  0%{transform:translate(-50%,-50%) scale(0) rotate(-30deg);opacity:0}
+  55%{transform:translate(-50%,-50%) scale(1.25) rotate(8deg);opacity:1}
+  75%{transform:translate(-50%,-50%) scale(1) rotate(0)}
+  100%{transform:translate(-50%,-58%) scale(1.05);opacity:0}
+}
+</style>
+<script>
+// fitur rahasia: pencet foto biodata
+let fotoRahasia=document.querySelector('img[src="foto.jpg"]');
+if(fotoRahasia){
+  fotoRahasia.style.cursor='pointer';
+  fotoRahasia.title='pencet aku';
+  fotoRahasia.onclick=()=>{
+    // roket dari kode biner
+    let roket=document.createElement('pre');
+    roket.textContent=
+      '      01\n'+
+      '     1010\n'+
+      '    010101\n'+
+      '   10101010\n'+
+      '   01011010\n'+
+      '   10100101\n'+
+      '  0101010101\n'+
+      ' 1010    0101\n'+
+      '101        101\n'+
+      '     0101\n'+
+      '    101010\n'+
+      '     010';
+    roket.style.cssText='position:fixed;left:50%;bottom:-320px;z-index:9999;margin:0;'+
+      'font-family:monospace;font-size:17px;line-height:1.05;color:#fff;'+
+      'text-shadow:0 0 8px #fff,0 0 22px #7dd3fc;pointer-events:none;'+
+      'animation:roketNaik 2.2s ease-in forwards';
+    document.body.appendChild(roket);
+
+    // jejak angka biner jatuh di belakang roket
+    let jejak=setInterval(()=>{
+      let angka=document.createElement('span');
+      angka.textContent=Math.random()>.5?'1':'0';
+      angka.style.cssText='position:fixed;left:'+(47+Math.random()*6)+'%;bottom:'+(8+Math.random()*45)+'%;'+
+        'z-index:9998;font-family:monospace;color:#7dd3fc;text-shadow:0 0 10px #7dd3fc;'+
+        'pointer-events:none;animation:jejakTurun 1s linear forwards';
+      document.body.appendChild(angka);
+      setTimeout(()=>angka.remove(),1000);
+    },45);
+
+    // roket sampe atas, berubah jadi emoji senyum
+    setTimeout(()=>{
+      clearInterval(jejak);
+      roket.remove();
+      let senyum=document.createElement('div');
+      senyum.textContent='😊';
+      senyum.style.cssText='position:fixed;left:50%;top:42%;z-index:10000;font-size:130px;'+
+        'pointer-events:none;filter:drop-shadow(0 0 35px #facc15);'+
+        'animation:senyumMuncul 2s ease forwards';
+      document.body.appendChild(senyum);
+      setTimeout(()=>senyum.remove(),2000);
+    },2150);
+  };
+}
+</script>
+
+<style>
+@keyframes roketNaikLama{
+  0%{bottom:-340px;transform:translateX(-50%) rotate(-2deg)}
+  25%{transform:translateX(-54%) rotate(2deg)}
+  50%{transform:translateX(-46%) rotate(-2deg)}
+  75%{transform:translateX(-52%) rotate(1deg)}
+  100%{bottom:58%;transform:translateX(-50%) scale(.7);opacity:0}
+}
+@keyframes senyumBinerMuncul{
+  0%{transform:translate(-50%,-50%) scale(0) rotate(-20deg);opacity:0}
+  18%{transform:translate(-50%,-50%) scale(1.12) rotate(4deg);opacity:1}
+  30%{transform:translate(-50%,-50%) scale(1) rotate(0)}
+  82%{transform:translate(-50%,-50%) scale(1);opacity:1}
+  100%{transform:translate(-50%,-50%) scale(.55);opacity:0}
+}
+@keyframes roketMendarat{
+  0%{top:16%;transform:translateX(-50%) scale(.75) rotate(180deg);opacity:0}
+  18%{opacity:1}
+  72%{top:68%;transform:translateX(-50%) scale(1) rotate(180deg)}
+  86%{top:74%;transform:translateX(-50%) scale(1) rotate(180deg)}
+  100%{top:72%;transform:translateX(-50%) scale(1) rotate(180deg);opacity:1}
+}
+</style>
+<script>
+// fitur rahasia v2: roket biner lama, senyum biner, mendarat di slide kedua
+let fotoRahasia2=document.querySelector('img[src="foto.jpg"]');
+if(fotoRahasia2){
+  fotoRahasia2.onclick=()=>{
+    let bentukRoket=
+      '      01\n'+
+      '     1010\n'+
+      '    010101\n'+
+      '   10101010\n'+
+      '   01011010\n'+
+      '   10100101\n'+
+      '  0101010101\n'+
+      ' 1010    0101\n'+
+      '101        101\n'+
+      '     0101\n'+
+      '    101010\n'+
+      '     010';
+    let gayaBiner='position:fixed;left:50%;z-index:9999;margin:0;font-family:monospace;'+
+      'line-height:1.05;color:#fff;text-shadow:0 0 8px #fff,0 0 24px #7dd3fc;pointer-events:none';
+
+    // 1. roket meluncur, lebih lama: 4,5 detik
+    let roket=document.createElement('pre');
+    roket.textContent=bentukRoket;
+    roket.style.cssText=gayaBiner+';bottom:-340px;font-size:17px;animation:roketNaikLama 4.5s ease-in-out forwards';
+    document.body.appendChild(roket);
+
+    let jejak=setInterval(()=>{
+      let angka=document.createElement('span');
+      angka.textContent=Math.random()>.5?'1':'0';
+      angka.style.cssText='position:fixed;left:'+(46+Math.random()*8)+'%;bottom:'+(5+Math.random()*55)+'%;'+
+        'z-index:9998;font-family:monospace;color:#7dd3fc;text-shadow:0 0 10px #7dd3fc;'+
+        'pointer-events:none;animation:jejakTurun 1.2s linear forwards';
+      document.body.appendChild(angka);
+      setTimeout(()=>angka.remove(),1200);
+    },55);
+
+    // 2. berubah jadi wajah senyum dari kode biner
+    setTimeout(()=>{
+      clearInterval(jejak);
+      roket.remove();
+      let senyum=document.createElement('pre');
+      senyum.textContent=
+        '     010101010\n'+
+        '   1010101010101\n'+
+        '  0101       1010\n'+
+        ' 101   01 01   010\n'+
+        '010    01 01    101\n'+
+        '101             010\n'+
+        '010   1     1   101\n'+
+        ' 101   10101   010\n'+
+        '  0101       1010\n'+
+        '   1010101010101\n'+
+        '     010101010';
+      senyum.style.cssText=gayaBiner+';top:44%;font-size:16px;color:#fde68a;'+
+        'text-shadow:0 0 8px #facc15,0 0 28px #facc15;animation:senyumBinerMuncul 3.2s ease forwards';
+      document.body.appendChild(senyum);
+
+      // 3. balik jadi roket, scroll ke slide kedua, mendarat di bawahnya
+      setTimeout(()=>{
+        senyum.remove();
+        let slideKedua=document.querySelectorAll('section')[2];
+        if(slideKedua) slideKedua.scrollIntoView({behavior:'smooth'});
+
+        let mendarat=document.createElement('pre');
+        mendarat.textContent=bentukRoket;
+        mendarat.style.cssText=gayaBiner+';top:16%;font-size:15px;animation:roketMendarat 3s ease-out forwards';
+        document.body.appendChild(mendarat);
+
+        // diam sebentar di tempat mendarat, baru hilang pelan-pelan
+        setTimeout(()=>{
+          mendarat.style.transition='opacity 1s';
+          mendarat.style.opacity='0';
+          setTimeout(()=>mendarat.remove(),1000);
+        },5200);
+      },3150);
+    },4450);
+  };
+}
+</script>
+
+<style>
+@keyframes apiTerbang{
+  0%{transform:translateY(0) scale(1);opacity:1}
+  100%{transform:translateY(190px) translateX(var(--geser)) scale(.3);opacity:0}
+}
+@keyframes psikopatMuncul{
+  0%{transform:translate(-50%,-50%) scale(1.25) rotate(-3deg);opacity:0}
+  20%{transform:translate(-50%,-50%) scale(1) rotate(2deg);opacity:1}
+  82%{transform:translate(-50%,-50%) scale(1.04) rotate(-1deg);opacity:1}
+  100%{transform:translate(-50%,-50%) scale(.55);opacity:0}
+}
+</style>
+<script>
+// fitur rahasia v3: roket merah berapi, senyum lalu psikopat
+let fotoRahasia3=document.querySelector('img[src="foto.jpg"]');
+if(fotoRahasia3){
+  fotoRahasia3.onclick=()=>{
+    let bentukRoket=
+      '      01\n'+
+      '     1010\n'+
+      '    010101\n'+
+      '   10101010\n'+
+      '   01011010\n'+
+      '   10100101\n'+
+      '  0101010101\n'+
+      ' 1010    0101\n'+
+      '101        101\n'+
+      '     0101\n'+
+      '    101010\n'+
+      '     010';
+    let gayaMerah='position:fixed;left:50%;z-index:9999;margin:0;font-family:monospace;'+
+      'line-height:1.05;color:#fca5a5;text-shadow:0 0 8px #ef4444,0 0 26px #dc2626,0 0 45px #f97316;pointer-events:none';
+
+    // roket merah meluncur 4,5 detik
+    let roket=document.createElement('pre');
+    roket.textContent=bentukRoket;
+    roket.style.cssText=gayaMerah+';bottom:-340px;font-size:17px;animation:roketNaikLama 4.5s ease-in-out forwards';
+    document.body.appendChild(roket);
+
+    // api-api beterbangan + jejak biner merah
+    let api=setInterval(()=>{
+      let f=document.createElement('span');
+      f.textContent=Math.random()>.35?'1':(Math.random()>.5?'1':'0');
+      f.style.cssText='position:fixed;left:'+(46+Math.random()*8)+'%;bottom:'+(4+Math.random()*55)+'%;'+
+        'z-index:9998;font-family:monospace;font-size:'+(13+Math.random()*16)+'px;color:#f97316;'+
+        'text-shadow:0 0 12px #ef4444;pointer-events:none;--geser:'+((Math.random()*70)-35)+'px;'+
+        'animation:apiTerbang 1.1s linear forwards';
+      document.body.appendChild(f);
+      setTimeout(()=>f.remove(),1100);
+    },45);
+
+    setTimeout(()=>{
+      clearInterval(api);
+      roket.remove();
+
+      // wajah senyum biasa dulu, kuning
+      let senyum=document.createElement('pre');
+      senyum.textContent=
+        '     010101010\n'+
+        '   1010101010101\n'+
+        '  0101       1010\n'+
+        ' 101   01 01   010\n'+
+        '010    01 01    101\n'+
+        '101             010\n'+
+        '010   1     1   101\n'+
+        ' 101   10101   010\n'+
+        '  0101       1010\n'+
+        '   1010101010101\n'+
+        '     010101010';
+      senyum.style.cssText='position:fixed;left:50%;top:44%;z-index:9999;margin:0;font-family:monospace;'+
+        'line-height:1.05;font-size:16px;color:#fde68a;text-shadow:0 0 8px #facc15,0 0 28px #facc15;'+
+        'pointer-events:none;animation:senyumBinerMuncul 2.4s ease forwards';
+      document.body.appendChild(senyum);
+
+      // berubah jadi senyum psikopat, merah, gigi lebar
+      setTimeout(()=>{
+        senyum.remove();
+        let psiko=document.createElement('pre');
+        psiko.textContent=
+          '     010101010\n'+
+          '   1010101010101\n'+
+          '  0101       1010\n'+
+          ' 101  10   01  010\n'+
+          '010    10 01    101\n'+
+          '101             010\n'+
+          '010 10101010101 101\n'+
+          ' 10101010101010101\n'+
+          '  010101010101010\n'+
+          '   1010101010101\n'+
+          '     010101010';
+        psiko.style.cssText=gayaMerah+';top:44%;font-size:16px;animation:psikopatMuncul 2.8s ease forwards';
+        document.body.appendChild(psiko);
+
+        // balik jadi roket merah, mendarat di slide kedua, hilang otomatis
+        setTimeout(()=>{
+          psiko.remove();
+          let slideKedua=document.querySelectorAll('section')[2];
+          if(slideKedua) slideKedua.scrollIntoView({behavior:'smooth'});
+          let mendarat=document.createElement('pre');
+          mendarat.textContent=bentukRoket;
+          mendarat.style.cssText=gayaMerah+';top:16%;font-size:15px;animation:roketMendarat 3s ease-out forwards';
+          document.body.appendChild(mendarat);
+          setTimeout(()=>{
+            mendarat.style.transition='opacity 1s';
+            mendarat.style.opacity='0';
+            setTimeout(()=>mendarat.remove(),1000);
+          },3050);
+        },2750);
+      },2350);
+    },4450);
+  };
+}
+</script>
+
+<style>
+@keyframes roketNaikSangatLama{
+  0%{bottom:-360px;transform:translateX(-50%) rotate(-2deg)}
+  20%{transform:translateX(-55%) rotate(2deg)}
+  40%{transform:translateX(-45%) rotate(-2deg)}
+  60%{transform:translateX(-53%) rotate(2deg)}
+  80%{transform:translateX(-47%) rotate(-1deg)}
+  100%{bottom:56%;transform:translateX(-50%) scale(.85)}
+}
+@keyframes binerJatuh{
+  0%{transform:translateY(0);opacity:1}
+  100%{transform:translateY(170px) translateX(var(--geser));opacity:0}
+}
+@keyframes ledakanBiner{
+  0%{transform:translate(-50%,-50%) translate(0,0) scale(1);opacity:1}
+  55%{opacity:1}
+  100%{transform:translate(-50%,-50%) translate(var(--x),var(--y)) scale(.4);opacity:0}
+}
+@keyframes wajahTetap{0%{transform:translate(-50%,-50%) scale(1.7);opacity:0;filter:blur(7px)}35%{transform:translate(-50%,-50%) scale(1.08);opacity:1;filter:blur(0)}48%{transform:translate(-50%,-50%) scale(1)}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
+@keyframes wajahBerkumpul{
+  0%{transform:translate(-50%,-50%) scale(1.7);opacity:0;filter:blur(7px)}
+  35%{transform:translate(-50%,-50%) scale(1.08);opacity:1;filter:blur(0)}
+  48%{transform:translate(-50%,-50%) scale(1)}
+  86%{transform:translate(-50%,-50%) scale(1);opacity:1}
+  100%{transform:translate(-50%,-50%) scale(1.18);opacity:0}
+}
+</style>
+<script>
+// fitur rahasia v4: roket meledak jadi senyum lalu psikopat, semua lebih lama
+let fotoRahasia4=document.querySelector('img[src="foto.jpg"]');
+if(fotoRahasia4){
+  fotoRahasia4.onclick=()=>{
+    let bentukRoket=
+      '      01\n'+
+      '     1010\n'+
+      '    010101\n'+
+      '   10101010\n'+
+      '   01011010\n'+
+      '   10100101\n'+
+      '  0101010101\n'+
+      ' 1010    0101\n'+
+      '101        101\n'+
+      '     0101\n'+
+      '    101010\n'+
+      '     010';
+    let gayaMerah='position:fixed;left:50%;z-index:9999;margin:0;font-family:monospace;'+
+      'line-height:1.05;color:#fca5a5;text-shadow:0 0 8px #ef4444,0 0 26px #dc2626,0 0 45px #f97316;pointer-events:none';
+
+    // 1. roket merah naik pelan-pelan, 7 detik
+    let roket=document.createElement('pre');
+    roket.textContent=bentukRoket;
+    roket.style.cssText=gayaMerah+';bottom:-360px;font-size:17px;animation:roketNaikSangatLama 7s ease-in-out forwards';
+    document.body.appendChild(roket);
+
+    // kode biner keluar dari ekor roket dan ngikutin posisinya, bukan nyebar duluan
+    let jejak=setInterval(()=>{
+      let r=roket.getBoundingClientRect();
+      if(r.bottom<0||r.top>innerHeight) return;
+      let angka=document.createElement('span');
+      angka.textContent=Math.random()>.5?'1':'0';
+      angka.style.cssText='position:fixed;left:'+(r.left+r.width/2+(Math.random()*36-18))+'px;top:'+(r.bottom-8)+'px;'+
+        'z-index:9998;font-family:monospace;font-size:'+(12+Math.random()*9)+'px;color:#f97316;'+
+        'text-shadow:0 0 12px #ef4444;pointer-events:none;--geser:'+((Math.random()*56)-28)+'px;'+
+        'animation:binerJatuh 1.6s linear forwards';
+      document.body.appendChild(angka);
+      setTimeout(()=>angka.remove(),1600);
+    },50);
+
+    // 2. roket MELEDAK jadi serpihan kode biner
+    setTimeout(()=>{
+      clearInterval(jejak);
+      let r=roket.getBoundingClientRect();
+      let cx=r.left+r.width/2, cy=r.top+r.height/2;
+      roket.remove();
+      for(let i=0;i<90;i++){
+        let serpih=document.createElement('span');
+        serpih.textContent=Math.random()>.5?'1':'0';
+        let sudut=Math.random()*Math.PI*2, jarak=90+Math.random()*190;
+        serpih.style.cssText='position:fixed;left:'+cx+'px;top:'+cy+'px;z-index:9999;'+
+          'font-family:monospace;font-size:'+(11+Math.random()*15)+'px;'+
+          'color:'+(Math.random()>.45?'#f97316':'#fca5a5')+';text-shadow:0 0 14px #ef4444;pointer-events:none;'+
+          '--x:'+(Math.cos(sudut)*jarak)+'px;--y:'+(Math.sin(sudut)*jarak)+'px;'+
+          'animation:ledakanBiner 2.2s ease-out forwards';
+        document.body.appendChild(serpih);
+        setTimeout(()=>serpih.remove(),2200);
+      }
+
+      // 3. ledakannya berkumpul jadi wajah senyum biasa, 4 detik
+      setTimeout(()=>{
+        let senyum=document.createElement('pre');
+        senyum.textContent=
+          '     010101010\n'+
+          '   1010101010101\n'+
+          '  0101       1010\n'+
+          ' 101   01 01   010\n'+
+          '010    01 01    101\n'+
+          '101             010\n'+
+          '010   1     1   101\n'+
+          ' 101   10101   010\n'+
+          '  0101       1010\n'+
+          '   1010101010101\n'+
+          '     010101010';
+        senyum.style.cssText='position:fixed;left:50%;top:44%;z-index:9999;margin:0;font-family:monospace;'+
+          'line-height:1.05;font-size:16px;color:#fde68a;text-shadow:0 0 8px #facc15,0 0 28px #facc15;'+
+          'pointer-events:none;animation:wajahTetap 4s ease forwards';
+        document.body.appendChild(senyum);
+
+        // 4. SATU wajah yang sama: bentuk + warna berubah otomatis jadi psikopat
+        setTimeout(()=>{
+          senyum.style.transition='color 2.4s ease, text-shadow 2.4s ease, transform 2.4s ease';
+          senyum.style.color='#fca5a5';
+          senyum.style.textShadow='0 0 8px #ef4444,0 0 26px #dc2626,0 0 45px #f97316';
+          senyum.style.transform='translate(-50%,-50%) scale(1.07) rotate(-2deg)';
+
+          // bentuk tengah-tengah: mata mulai miring, senyum mulai lebar
+          setTimeout(()=>{
+            senyum.textContent=
+              '     010101010
+'+
+              '   1010101010101
+'+
+              '  0101       1010
+'+
+              ' 101  01   10  010
+'+
+              '010    01 10    101
+'+
+              '101             010
+'+
+              '010  101010101  101
+'+
+              ' 101 101010101 010
+'+
+              '  0101       1010
+'+
+              '   1010101010101
+'+
+              '     010101010';
+          },800);
+
+          // bentuk akhir: psikopat penuh
+          setTimeout(()=>{
+            senyum.textContent=
+              '     010101010
+'+
+              '   1010101010101
+'+
+              '  0101       1010
+'+
+              ' 101  10   01  010
+'+
+              '010    10 01    101
+'+
+              '101             010
+'+
+              '010 10101010101 101
+'+
+              ' 10101010101010101
+'+
+              '  010101010101010
+'+
+              '   1010101010101
+'+
+              '     010101010';
+          },1600);
+
+          // diam jadi psikopat sebentar, baru hilang pelan-pelan
+          setTimeout(()=>{
+            senyum.style.transition='opacity 1.4s ease, transform 1.4s ease';
+            senyum.style.opacity='0';
+            senyum.style.transform='translate(-50%,-56%) scale(1.15)';
+            setTimeout(()=>senyum.remove(),1400);
+          },5200);
+        },3950);
+      },1500);
+    },6950);
+  };
+}
+</script>
+
+<style>
+@keyframes psikopatBerkumpul{
+  0%{transform:translate(-50%,-50%) scale(1.9) rotate(-4deg);opacity:0;filter:blur(9px)}
+  32%{transform:translate(-50%,-50%) scale(1.1) rotate(2deg);opacity:1;filter:blur(0)}
+  45%{transform:translate(-50%,-50%) scale(1) rotate(0)}
+  58%{transform:translate(-50%,-50%) scale(1.05) rotate(-1deg)}
+  70%{transform:translate(-50%,-50%) scale(1) rotate(1deg)}
+  88%{transform:translate(-50%,-50%) scale(1.06);opacity:1}
+  100%{transform:translate(-50%,-58%) scale(1.18);opacity:0}
+}
+@keyframes mataMenyala{
+  0%,100%{opacity:1}
+  50%{opacity:.35}
+}
+</style>
+<script>
+// fitur rahasia FINAL: naik, meledak, jadi psikopat merah menyala
+let fotoFinal=document.querySelector('img[src="foto.jpg"]');
+if(fotoFinal){
+  fotoFinal.onclick=()=>{
+    let bentukRoket=
+      '      01\n'+
+      '     1010\n'+
+      '    010101\n'+
+      '   10101010\n'+
+      '   01011010\n'+
+      '   10100101\n'+
+      '  0101010101\n'+
+      ' 1010    0101\n'+
+      '101        101\n'+
+      '     0101\n'+
+      '    101010\n'+
+      '     010';
+    let gayaMerah='position:fixed;left:50%;z-index:9999;margin:0;font-family:monospace;'+
+      'line-height:1.05;color:#fecaca;text-shadow:0 0 8px #ef4444,0 0 28px #dc2626,0 0 55px #991b1b;pointer-events:none';
+
+    // 1. roket naik ke atas aja, 7 detik, jejak kode biner dari ekornya
+    let roket=document.createElement('pre');
+    roket.textContent=bentukRoket;
+    roket.style.cssText=gayaMerah+';bottom:-360px;font-size:17px;animation:roketNaikSangatLama 7s ease-in-out forwards';
+    document.body.appendChild(roket);
+
+    let jejak=setInterval(()=>{
+      let r=roket.getBoundingClientRect();
+      if(r.bottom<0||r.top>innerHeight) return;
+      let angka=document.createElement('span');
+      angka.textContent=Math.random()>.5?'1':'0';
+      angka.style.cssText='position:fixed;left:'+(r.left+r.width/2+(Math.random()*36-18))+'px;top:'+(r.bottom-8)+'px;'+
+        'z-index:9998;font-family:monospace;font-size:'+(12+Math.random()*9)+'px;color:#f87171;'+
+        'text-shadow:0 0 12px #dc2626;pointer-events:none;--geser:'+((Math.random()*56)-28)+'px;'+
+        'animation:binerJatuh 1.6s linear forwards';
+      document.body.appendChild(angka);
+      setTimeout(()=>angka.remove(),1600);
+    },50);
+
+    // 2. roket meledakkan diri jadi serpihan kode biner
+    setTimeout(()=>{
+      clearInterval(jejak);
+      let r=roket.getBoundingClientRect();
+      let cx=r.left+r.width/2, cy=r.top+r.height/2;
+      roket.remove();
+      for(let i=0;i<110;i++){
+        let serpih=document.createElement('span');
+        serpih.textContent=Math.random()>.5?'1':'0';
+        let sudut=Math.random()*Math.PI*2, jarak=80+Math.random()*210;
+        serpih.style.cssText='position:fixed;left:'+cx+'px;top:'+cy+'px;z-index:9999;'+
+          'font-family:monospace;font-size:'+(11+Math.random()*16)+'px;'+
+          'color:'+(Math.random()>.4?'#f87171':'#fecaca')+';text-shadow:0 0 16px #dc2626;pointer-events:none;'+
+          '--x:'+(Math.cos(sudut)*jarak)+'px;--y:'+(Math.sin(sudut)*jarak)+'px;'+
+          'animation:ledakanBiner 2.4s ease-out forwards';
+        document.body.appendChild(serpih);
+        setTimeout(()=>serpih.remove(),2400);
+      }
+
+      // 3. serpihannya berkumpul jadi wajah psikopat merah menyala menyeramkan
+      setTimeout(()=>{
+        let psiko=document.createElement('pre');
+        psiko.textContent=
+          '     010101010\n'+
+          '   1010101010101\n'+
+          '  0101       1010\n'+
+          ' 101  10   01  010\n'+
+          '010    10 01    101\n'+
+          '101             010\n'+
+          '010 10101010101 101\n'+
+          ' 10101010101010101\n'+
+          '  010101010101010\n'+
+          '   1010101010101\n'+
+          '     010101010';
+        psiko.style.cssText=gayaMerah+';top:44%;font-size:17px;animation:psikopatBerkumpul 5.5s ease forwards';
+        document.body.appendChild(psiko);
+        setTimeout(()=>psiko.remove(),5500);
+      },1600);
+    },6950);
+  };
+}
+</script>
+</body>
+</html>
